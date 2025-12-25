@@ -1,0 +1,85 @@
+{
+  "name": "HotNewsCrawler",
+  "version": "1.0.0",
+  "description": "热点新闻爬虫配置",
+  "基础配置": "===========================================",
+  "maxConcurrency": 10,
+  "requestTimeoutSec": 30,
+  "connectTimeoutSec": 10,
+  "respectRobotsTxt": true,
+  "请求头配置": "===========================================",
+  "userAgents": [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:121.0) Gecko/20100101 Firefox/121.0",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.2 Safari/605.1.15"
+  ],
+  "defaultHeaders": {
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+    "Accept-Encoding": "gzip, deflate, br",
+    "Connection": "keep-alive",
+    "Cache-Control": "max-age=0"
+  },
+  "代理配置": "===========================================",
+  "proxy": {
+    "enabled": false,
+    "host": "",
+    "port": 0,
+    "type": "HTTP",
+    "username": "",
+    "password": ""
+  },
+  "重试配置": "===========================================",
+  "retry": {
+    "maxRetries": 3,
+    "retryIntervalMs": 1000,
+    "exponentialBackoff": true,
+    "backoffMultiplier": 2.0
+  },
+  "频率限制配置": "===========================================",
+  "rateLimit": {
+    "maxQPS": 50,
+    "minIntervalMs": 100,
+    "maxIntervalMs": 500,
+    "randomDelay": true
+  },
+  "调度配置": "===========================================",
+  "schedule": {
+    "enabled": true,
+    "intervalMinutes": 5,
+    "startHour": 8,
+    "endHour": 22,
+    "runOnWeekends": true
+  },
+  "存储配置": "===========================================",
+  "storage": {
+    "type": "JSON",
+    "path": "Data/Export",
+    "batchWrite": true,
+    "batchSize": 100,
+    "compress": false,
+    "rotateSizeMB": 100
+  },
+  "日志配置": "===========================================",
+  "log": {
+    "level": "Info",
+    "path": "Data/Logs",
+    "filePrefix": "crawler",
+    "logToConsole": true,
+    "logToFile": true,
+    "maxFileSizeMB": 50,
+    "maxFiles": 10,
+    "asyncWrite": true
+  },
+  "功能开关": "===========================================",
+  "features": {
+    "enableDeduplication": true,
+    "enableContentCleaning": true,
+    "enableHotReload": true,
+    "enableMonitoring": true,
+    "alertThreshold": 0.8
+  }
+}
+

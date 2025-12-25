@@ -1,0 +1,171 @@
+{
+  "description": "目标平台配置",
+  "version": "1.0.0",
+  "platforms": [
+    {
+      "type": "Sina",
+      "name": "sina",
+      "displayName": "新浪新闻",
+      "enabled": true,
+      "hotListUrl": "https://news.sina.com.cn/hotnews/",
+      "detailUrlTemplate": "",
+      "responseFormat": "HTML",
+      "customHeaders": {},
+      "parserRules": {
+        "listItemSelector": ".news-item",
+        "fields": {
+          "title": {
+            "selector": ".news-title a",
+            "type": "CSS",
+            "required": true
+          },
+          "url": {
+            "selector": ".news-title a",
+            "attribute": "href",
+            "type": "CSS",
+            "required": true
+          },
+          "hotValue": {
+            "selector": ".hot-num",
+            "type": "CSS",
+            "postProcessors": [
+              "extractNumber"
+            ]
+          },
+          "publishTime": {
+            "selector": ".time",
+            "type": "CSS",
+            "postProcessors": [
+              "parseTime"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "type": "Tencent",
+      "name": "tencent",
+      "displayName": "腾讯新闻",
+      "enabled": true,
+      "hotListUrl": "https://news.qq.com/",
+      "detailUrlTemplate": "",
+      "responseFormat": "HTML",
+      "customHeaders": {},
+      "parserRules": {
+        "listItemSelector": ".news-card",
+        "fields": {
+          "title": {
+            "selector": ".card-title",
+            "type": "CSS",
+            "required": true
+          },
+          "url": {
+            "selector": ".card-link",
+            "attribute": "href",
+            "type": "CSS",
+            "required": true
+          },
+          "summary": {
+            "selector": ".card-desc",
+            "type": "CSS"
+          }
+        }
+      }
+    },
+    {
+      "type": "NetEase",
+      "name": "netease",
+      "displayName": "网易新闻",
+      "enabled": true,
+      "hotListUrl": "https://news.163.com/",
+      "detailUrlTemplate": "",
+      "responseFormat": "HTML",
+      "customHeaders": {},
+      "parserRules": {
+        "listItemSelector": ".news_article",
+        "fields": {
+          "title": {
+            "selector": "h3 a",
+            "type": "CSS",
+            "required": true
+          },
+          "url": {
+            "selector": "h3 a",
+            "attribute": "href",
+            "type": "CSS",
+            "required": true
+          }
+        }
+      }
+    },
+    {
+      "type": "Toutiao",
+      "name": "toutiao",
+      "displayName": "今日头条",
+      "enabled": true,
+      "hotListUrl": "https://www.toutiao.com/hot-event/hot-board/",
+      "detailUrlTemplate": "",
+      "responseFormat": "JSON",
+      "customHeaders": {
+        "Referer": "https://www.toutiao.com/"
+      },
+      "parserRules": {
+        "listPath": "$.data",
+        "fields": {
+          "title": {
+            "jsonPath": "$.Title",
+            "type": "JSONPath",
+            "required": true
+          },
+          "url": {
+            "jsonPath": "$.Url",
+            "type": "JSONPath",
+            "required": true
+          },
+          "hotValue": {
+            "jsonPath": "$.HotValue",
+            "type": "JSONPath"
+          },
+          "rank": {
+            "jsonPath": "$.ClusterIdStr",
+            "type": "JSONPath"
+          }
+        }
+      }
+    },
+    {
+      "type": "ThePaper",
+      "name": "thepaper",
+      "displayName": "澎湃新闻",
+      "enabled": true,
+      "hotListUrl": "https://www.thepaper.cn/",
+      "detailUrlTemplate": "",
+      "responseFormat": "HTML",
+      "customHeaders": {},
+      "parserRules": {
+        "listItemSelector": ".news_li",
+        "fields": {
+          "title": {
+            "selector": "h2 a",
+            "type": "CSS",
+            "required": true
+          },
+          "url": {
+            "selector": "h2 a",
+            "attribute": "href",
+            "type": "CSS",
+            "required": true,
+            "postProcessors": [
+              "prependBaseUrl:https://www.thepaper.cn"
+            ]
+          },
+          "summary": {
+            "selector": ".news_txt",
+            "type": "CSS"
+          }
+        }
+      }
+    }
+  ]
+}
+

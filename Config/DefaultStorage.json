@@ -1,0 +1,94 @@
+{
+  "description": "存储配置",
+  "version": "1.0.0",
+  "本地文件存储": "===========================================",
+  "fileStorage": {
+    "enabled": true,
+    "type": "JSON",
+    "basePath": "Data/Export",
+    "fileNamePattern": "{platform}_{date}.json",
+    "batchWrite": true,
+    "batchSize": 100,
+    "compress": false,
+    "rotateSizeMB": 100,
+    "maxFiles": 30
+  },
+  "数据库存储（可选）": "===========================================",
+  "database": {
+    "enabled": false,
+    "type": "MySQL",
+    "host": "localhost",
+    "port": 3306,
+    "database": "hot_news",
+    "username": "",
+    "password": "",
+    "charset": "utf8mb4",
+    "poolSize": 10,
+    "tableName": "news_items",
+    "createTable": true,
+    "tableSchema": {
+      "id": "VARCHAR(64) PRIMARY KEY",
+      "platform": "VARCHAR(32) NOT NULL",
+      "platform_name": "VARCHAR(64)",
+      "title": "TEXT NOT NULL",
+      "content": "LONGTEXT",
+      "summary": "TEXT",
+      "author": "VARCHAR(128)",
+      "url": "VARCHAR(512) NOT NULL",
+      "image_urls": "TEXT",
+      "publish_time": "BIGINT",
+      "crawl_time": "BIGINT NOT NULL",
+      "hot_value": "BIGINT DEFAULT 0",
+      "read_count": "BIGINT DEFAULT 0",
+      "like_count": "BIGINT DEFAULT 0",
+      "comment_count": "BIGINT DEFAULT 0",
+      "rank": "INT DEFAULT 0",
+      "status": "TINYINT DEFAULT 0",
+      "created_at": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+      "updated_at": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+    },
+    "indexes": [
+      "CREATE INDEX idx_platform ON news_items(platform)",
+      "CREATE INDEX idx_crawl_time ON news_items(crawl_time)",
+      "CREATE INDEX idx_hot_value ON news_items(hot_value)"
+    ]
+  },
+  "Redis缓存（可选）": "===========================================",
+  "redis": {
+    "enabled": false,
+    "host": "localhost",
+    "port": 6379,
+    "password": "",
+    "database": 0,
+    "keyPrefix": "hotnews:",
+    "expireSeconds": 86400,
+    "useForDeduplication": true
+  },
+  "数据导出配置": "===========================================",
+  "export": {
+    "formats": [
+      "JSON",
+      "CSV"
+    ],
+    "outputPath": "Data/Export",
+    "includeFields": [
+      "id",
+      "platform",
+      "title",
+      "content",
+      "summary",
+      "author",
+      "url",
+      "publishTime",
+      "crawlTime",
+      "hotValue",
+      "readCount",
+      "likeCount",
+      "commentCount",
+      "rank"
+    ],
+    "csvDelimiter": ",",
+    "csvEncoding": "UTF-8-BOM"
+  }
+}
+

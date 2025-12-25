@@ -1,0 +1,46 @@
+{
+  "name": "HotNewsCrawler",
+  "version": "1.0.0",
+  "maxConcurrency": 10,
+  "requestTimeoutSec": 30,
+  "connectTimeoutSec": 10,
+  "respectRobotsTxt": true,
+  "proxy": {
+    "enabled": false,
+    "host": "",
+    "port": 0,
+    "type": "HTTP"
+  },
+  "retry": {
+    "maxRetries": 3,
+    "retryIntervalMs": 1000,
+    "exponentialBackoff": true
+  },
+  "rateLimit": {
+    "maxQPS": 50,
+    "minIntervalMs": 100,
+    "maxIntervalMs": 500,
+    "randomDelay": true
+  },
+  "schedule": {
+    "enabled": true,
+    "intervalMinutes": 5,
+    "startHour": 8,
+    "endHour": 22
+  },
+  "storage": {
+    "type": "JSON",
+    "path": "Data/Export"
+  },
+  "log": {
+    "level": "Info",
+    "path": "Data/Logs"
+  },
+  "features": {
+    "enableDeduplication": true,
+    "enableContentCleaning": true,
+    "enableHotReload": true,
+    "enableMonitoring": true,
+    "alertThreshold": 0.8
+  }
+}

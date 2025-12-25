@@ -1,0 +1,30 @@
+# UE项目核心本地目录
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/
+
+# Visual Studio 相关文件（如果用Rider或CLion可保留）
+*.sln
+*.suo
+*.sdf
+*.opensdf
+*.VC.db
+
+# IDE 特定文件
+.vs/
+.idea/
+*.code-workspace
+
+# 平台编译结果
+*.exe
+*.dll
+*.so
+*.dylib
+*.app
+
+# 其他临时文件
+*_Backup*.zip
+*.log
+*.tmp
